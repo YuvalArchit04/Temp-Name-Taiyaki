@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://s6be4ixbpyf2"]
+
+[ext_resource type="Script" uid="uid://c7f4bqwgxovvv" path="res://Scripts/player.gd" id="1_7q7q3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
+sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
+sky_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+ground_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+
+[sub_resource type="Sky" id="Sky_a202f"]
+sky_material = SubResource("ProceduralSkyMaterial_4xowi")
+
+[sub_resource type="Environment" id="Environment_noarx"]
+background_mode = 2
+sky = SubResource("Sky_a202f")
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_18rac"]
+radius = 0.165
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7q7q3"]
+height = 1.3
+
+[node name="Main" type="Node3D" unique_id=1246725471]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=884022445]
+environment = SubResource("Environment_noarx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1391730641]
+transform = Transform3D(-0.6845471, -0.53745204, 0.49248406, 0, 0.6755902, 0.7372773, -0.7289686, 0.5047011, -0.46247333, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=832728537]
+transform = Transform3D(1, 0, 0, 0, -0.100000024, 0, 0, 0, 1, 0.0002848804, -0.9043224, 0.00051930547)
+use_collision = true
+size = Vector3(50, 1, 50)
+
+[node name="Floor2" type="CSGBox3D" parent="." unique_id=55737077]
+transform = Transform3D(1, 0, 0, 0, -0.6867949, 0, 0, 0, 1, -34.054455, 1.0822566, 0.00051930547)
+use_collision = true
+size = Vector3(50, 1, 50)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1362473446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85432243, 18.802103)
+script = ExtResource("1_7q7q3")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="Player" unique_id=844535882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_18rac")
+target_position = Vector3(0, 0, 0)
+
+[node name="standing_collision_shape" type="CollisionShape3D" parent="Player" unique_id=363737138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_18rac")
+
+[node name="crouching_collision_shape" type="CollisionShape3D" parent="Player" unique_id=2118281594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6500001, 0)
+shape = SubResource("CapsuleShape3D_7q7q3")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=982540582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=760466412]
