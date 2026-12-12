@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://s6be4ixbpyf2"]
 
 [ext_resource type="Script" uid="uid://c7f4bqwgxovvv" path="res://Scripts/player.gd" id="1_7q7q3"]
+[ext_resource type="Texture2D" uid="uid://c74w2mewon1si" path="res://Assets/PavingStones153_1K-PNG/PavingStones153_1K-PNG_Color.png" id="1_ifh66"]
+[ext_resource type="Texture2D" uid="uid://dk8awy6ufmj4u" path="res://Assets/PavingStones153_1K-PNG/PavingStones153_1K-PNG_AmbientOcclusion.png" id="2_aeo3b"]
+[ext_resource type="Texture2D" uid="uid://ba158b0kyxvg6" path="res://Assets/PavingStones153_1K-PNG/PavingStones153_1K-PNG_Displacement.png" id="3_worak"]
+[ext_resource type="Texture2D" uid="uid://yiu33gdbmal0" path="res://Assets/PavingStones153_1K-PNG/PavingStones153_1K-PNG_NormalGL.png" id="4_rvjhm"]
+[ext_resource type="Texture2D" uid="uid://bbpy5isg63nsj" path="res://Assets/PavingStones153_1K-PNG/PavingStones153_1K-PNG_Roughness.png" id="5_cb6ip"]
+[ext_resource type="Script" uid="uid://d3wixmorsnj6l" path="res://Scripts/water_area.gd" id="7_vudi7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
 sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
@@ -15,11 +21,34 @@ background_mode = 2
 sky = SubResource("Sky_a202f")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qeant"]
+albedo_texture = ExtResource("1_ifh66")
+roughness_texture = ExtResource("5_cb6ip")
+normal_enabled = true
+normal_texture = ExtResource("4_rvjhm")
+ao_enabled = true
+ao_texture = ExtResource("2_aeo3b")
+heightmap_scale = 3.745
+heightmap_texture = ExtResource("3_worak")
+uv1_triplanar = true
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_18rac"]
 radius = 0.165
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7q7q3"]
 height = 1.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m8ty"]
+size = Vector3(50, 11.21, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18rac"]
+size = Vector3(50, 11.21, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwqrp"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.654902, 1, 1, 0.39215687)
+roughness = 0.1
 
 [node name="Main" type="Node3D" unique_id=1246725471]
 
@@ -31,17 +60,52 @@ transform = Transform3D(-0.6845471, -0.53745204, 0.49248406, 0, 0.6755902, 0.737
 shadow_enabled = true
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=832728537]
-transform = Transform3D(1, 0, 0, 0, -0.100000024, 0, 0, 0, 1, 0.0002848804, -0.9043224, 0.00051930547)
+transform = Transform3D(1, 0, 0, 0, -0.100000024, 0, 0, 0, 1, -22.999716, 3.0956774, -6.9994807)
+use_collision = true
+size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_qeant")
+
+[node name="Floor2" type="CSGBox3D" parent="." unique_id=55737077]
+transform = Transform3D(1.9000001, 0, 0, 0, -0.6867949, 0, 0, 0, 1.3, -34.054455, -0.91774344, 0.00051930547)
 use_collision = true
 size = Vector3(50, 1, 50)
 
-[node name="Floor2" type="CSGBox3D" parent="." unique_id=55737077]
-transform = Transform3D(1, 0, 0, 0, -0.6867949, 0, 0, 0, 1, -34.054455, 1.0822566, 0.00051930547)
+[node name="Trench" type="Node3D" parent="." unique_id=2007357685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Floor3" type="CSGBox3D" parent="Trench" unique_id=1845201939]
+transform = Transform3D(1, 0, 0, 0, -0.6867949, 0, 0, 0, 1, -34.054455, -8.917744, 52.00052)
 use_collision = true
 size = Vector3(50, 1, 50)
+
+[node name="Floor8" type="CSGBox3D" parent="Trench" unique_id=1764579181]
+transform = Transform3D(1, 0, 0, 0, -0.6867949, 0, 0, 0, 0.39999998, -34.054455, -0.9177437, 32.00052)
+use_collision = true
+size = Vector3(50, 1, 50)
+
+[node name="Floor4" type="CSGBox3D" parent="Trench" unique_id=182313115]
+transform = Transform3D(1.1, 0, 0, 0, 3.0020757e-08, -0.48715997, 0, -0.6867949, -2.1294438e-08, -32.054455, -4.4177437, 77.00052)
+use_collision = true
+size = Vector3(50, 1, 27)
+
+[node name="Floor6" type="CSGBox3D" parent="Trench" unique_id=1032079977]
+transform = Transform3D(-4.8082526e-08, 0.6867949, 2.129444e-08, 0, 3.002076e-08, -0.48715997, 1.1000001, 3.002076e-08, 2.6615495e-15, -59.054455, -4.4177437, 52.00052)
+use_collision = true
+size = Vector3(50, 1, 27)
+
+[node name="Floor7" type="CSGBox3D" parent="Trench" unique_id=328710767]
+transform = Transform3D(-4.8082526e-08, 0.6867949, 2.129444e-08, 0, 3.002076e-08, -0.48715997, 1.1000001, 3.002076e-08, 2.6615495e-15, -9.054455, -4.4177437, 52.00052)
+use_collision = true
+size = Vector3(50, 1, 27)
+
+[node name="Floor5" type="CSGBox3D" parent="Trench" unique_id=1978710126]
+transform = Transform3D(1.1, 0, 0, 0, 9.306435e-08, -0.53587604, 0, -2.1290643, -2.3423887e-08, -32.054455, -7.4177437, 26.000519)
+use_collision = true
+size = Vector3(50, 1, 27)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1362473446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85432243, 18.802103)
+collision_layer = 3
 script = ExtResource("1_7q7q3")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="Player" unique_id=844535882]
@@ -61,3 +125,15 @@ shape = SubResource("CapsuleShape3D_7q7q3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=760466412]
+
+[node name="WaterArea" type="Area3D" parent="." unique_id=1700175129]
+script = ExtResource("7_vudi7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterArea" unique_id=730688481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, -4.91, 52)
+shape = SubResource("BoxShape3D_2m8ty")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WaterArea" unique_id=1849351777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, -4.91, 52)
+mesh = SubResource("BoxMesh_18rac")
+surface_material_override/0 = SubResource("StandardMaterial3D_pwqrp")
