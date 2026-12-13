@@ -5,8 +5,10 @@ extends CharacterBody3D
 @onready var standing_collision_shape = $standing_collision_shape
 @onready var crouching_collision_shape = $crouching_collision_shape
 @onready var shape_cast_3D = $ShapeCast3D
+@onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 
 #Exports
+@export var base_speed = 5.0
 @export var current_speed = 5.0
 @export var walking_speed = 5.0
 @export var running_speed = 8.0
@@ -30,6 +32,11 @@ var is_submerged = false
 var crouching_depth = -0.5
 var lerp_speed = 15
 var direction = Vector3.ZERO
+
+#Some more stuff directly related to player
+var gold_count: int = 0
+var total_weight: float = 0
+var total_value: int = 0
 
 #Make it FPS like no more cursor cuz cursor bad :O
 func _ready():
@@ -68,9 +75,25 @@ func _handle_water_movement(delta: float):
 		if Input.is_action_just_pressed("ui_accept"):
 			velocity.y = jump_velocity
 
+func _handle_interaction():
+	if Input.is_action_just_pressed("Interact") and interaction_ray.is_colliding():
+		var colliding_object = interaction_ray.get_collider()
+		print(colliding_object.name)
+		if colliding_object.is_in_group("Collectible"):
+			print("It's Collectible!!")
+			total_weight += colliding_object.weight
+			total_value += colliding_object.value 
+			colliding_object.queue_free()
+			gold_count += 1
+		print(gold_count)
+		print(total_value)
+		print(total_weight)
+
 
 #Physics is useful huh thats something
 func _physics_process(delta: float):
+
+	_handle_interaction()
 
 	if in_water == true:
 		is_submerged = head.global_position.y <= water_surface_y
@@ -84,7 +107,7 @@ func _physics_process(delta: float):
 	else:
 			#The thing I made(Others were templates)
 		if Input.is_action_pressed("crouch"):
-			current_speed = crouching_speed
+			base_speed = crouching_speed
 			head.position.y = lerp(head.position.y, 1.8 + crouching_depth, delta * lerp_speed)
 
 			standing_collision_shape.disabled = true
@@ -98,17 +121,19 @@ func _physics_process(delta: float):
 			standing_collision_shape.disabled = false
 			crouching_collision_shape.disabled = true
 			if Input.is_action_pressed("sprint"):
-				current_speed = running_speed
+				base_speed = running_speed
 				walking = false
 				sprinting = true
 				crouching = false
 			else:
-				current_speed = walking_speed
+				base_speed = walking_speed
 				walking = true
 				sprinting = false
 				crouching = false
 		if in_water:
-			current_speed *= wading_multiplier
+			current_speed = base_speed * wading_multiplier
+		else:
+			current_speed = base_speed
 
 
 		#Gravitational Potential Energy
