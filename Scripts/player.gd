@@ -28,10 +28,8 @@ var crouching_depth = -0.5
 var lerp_speed = 15
 var direction = Vector3.ZERO
 
-#Some more stuff directly related to player
-var gold_count: int = 0
-var total_weight: float = 0
-var total_value: int = 0
+#Some inventory stuff
+var duck_count: int = 0
 
 #Make it FPS like no more cursor cuz cursor bad :O
 func _ready():
@@ -56,13 +54,9 @@ func _handle_interaction():
 		print(colliding_object.name)
 		if colliding_object.is_in_group("Collectible"):
 			print("It's Collectible!!")
-			total_weight += colliding_object.weight
-			total_value += colliding_object.value 
 			colliding_object.queue_free()
-			gold_count += 1
-		print(gold_count)
-		print(total_value)
-		print(total_weight)
+			duck_count += 1
+		print(duck_count)
 
 
 #Physics is useful huh thats something
