@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://i3i3i4rhinwm"]
+
+[ext_resource type="Script" uid="uid://du2r0esy8sv40" path="res://Scripts/delivery_zone.gd" id="1_22pnn"]
+[ext_resource type="Material" uid="uid://cdadmryc8ml22" path="res://Assets/delivery_border.tres" id="2_hcpu0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cb6ip"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18rac"]
+size = Vector3(2, 0.02, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pwqrp"]
+material = ExtResource("2_hcpu0")
+size = Vector3(2, 0.02, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2m8ty"]
+material = ExtResource("2_hcpu0")
+size = Vector3(0.04, 0.02, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wfgne"]
+material = ExtResource("2_hcpu0")
+size = Vector3(0.04, 0.02, 2)
+
+[node name="DeliveryZone" type="Area3D" unique_id=3514395]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_22pnn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=159064599 groups=["Delivery_Area"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_cb6ip")
+
+[node name="Border" type="Node3D" parent="." unique_id=152819372]
+
+[node name="Front" type="MeshInstance3D" parent="Border" unique_id=1086742527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1)
+material_override = ExtResource("2_hcpu0")
+mesh = SubResource("BoxMesh_18rac")
+
+[node name="Back" type="MeshInstance3D" parent="Border" unique_id=1538122604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 1)
+mesh = SubResource("BoxMesh_pwqrp")
+
+[node name="Left" type="MeshInstance3D" parent="Border" unique_id=1014477106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 0)
+mesh = SubResource("BoxMesh_2m8ty")
+
+[node name="Right" type="MeshInstance3D" parent="Border" unique_id=29847080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 0)
+mesh = SubResource("BoxMesh_wfgne")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1959979840]
