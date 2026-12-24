@@ -33,3 +33,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 [node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D" unique_id=1137421875]
 target_position = Vector3(0, 0, -2.5)
 collision_mask = 4
+
+[node name="BoxPos" type="Marker3D" parent="Head/Camera3D" unique_id=2143336954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.8)

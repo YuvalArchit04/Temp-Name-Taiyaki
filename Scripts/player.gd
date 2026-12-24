@@ -2,10 +2,13 @@ extends CharacterBody3D
 
 #Imports
 @onready var head: Node3D = $Head
+@onready var cam: Camera3D = $Head/Camera3D
 @onready var standing_collision_shape = $standing_collision_shape
 @onready var crouching_collision_shape = $crouching_collision_shape
 @onready var shape_cast_3D = $ShapeCast3D
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
+@onready var marker_box: Marker3D = $Head/Camera3D/BoxPos
+
 
 #Exports
 @export var base_speed = 5.0
@@ -16,20 +19,23 @@ extends CharacterBody3D
 @export var jump_velocity = 4.5
 @export var wading_multiplier = 0.55
 @export var sens = 0.04
+@export var throw_strength = 14
 
 #States
 var walking = false
 var sprinting = false
 var crouching = false
 var in_water = false
+var carrying_parcel = false
 
 #Something ig
 var crouching_depth = -0.5
 var lerp_speed = 15
 var direction = Vector3.ZERO
 
-#Some inventory stuff
+#Some player inv plus carrying stuff
 var duck_count: int = 0
+var parcel_carried: RigidBody3D = null
 
 #Make it FPS like no more cursor cuz cursor bad :O
 func _ready():
@@ -56,7 +62,21 @@ func _handle_interaction():
 			print("It's Collectible!!")
 			colliding_object.queue_free()
 			duck_count += 1
+		elif colliding_object.is_in_group("Parcel") and parcel_carried == null:
+			print("It's a Parcel")
+			colliding_object.freeze = true
+			parcel_carried = colliding_object
+			carrying_parcel = true
+			parcel_carried.add_collision_exception_with(self)
+
 		print(duck_count)
+	if Input.is_action_just_pressed("left_click") and parcel_carried != null:
+		var cam_dir = -cam.global_transform.basis.z
+		parcel_carried.freeze = false
+		carrying_parcel = false
+		parcel_carried.apply_central_impulse(cam_dir * throw_strength)
+		parcel_carried.remove_collision_exception_with(self)
+		parcel_carried = null
 
 
 #Physics is useful huh thats something
@@ -94,6 +114,9 @@ func _physics_process(delta: float):
 	else:
 		current_speed = base_speed
 
+	if carrying_parcel:
+		parcel_carried.global_position = parcel_carried.global_position.lerp(marker_box.global_position, clampf(15.0 * delta, 0.0, 1.0))
+			
 
 	#Gravitational Potential Energy
 	if not is_on_floor():
