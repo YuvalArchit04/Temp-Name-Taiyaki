@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ct1kdjpg1fjvu" path="res://Scenes/map_generator.tscn" id="2_707cn"]
 [ext_resource type="PackedScene" uid="uid://dry52i0q6welh" path="res://Scenes/road_tile.tscn" id="3_mq1bj"]
+[ext_resource type="PackedScene" uid="uid://nkf3br1i3hat" path="res://Scenes/player.tscn" id="6_bv2ho"]
 [ext_resource type="PackedScene" uid="uid://ovpxh75ahs2u" path="res://Scenes/hud.tscn" id="11_cbvpn"]
 [ext_resource type="PackedScene" uid="uid://b1k28q0j8kwdi" path="res://Scenes/parcel_dispenser.tscn" id="12_fufx5"]
 
@@ -29,13 +30,10 @@ shadow_enabled = true
 
 [node name="Hud" parent="." unique_id=2122076355 instance=ExtResource("11_cbvpn")]
 
-[node name="MapGenerator" parent="." unique_id=123823278 instance=ExtResource("2_707cn")]
+[node name="MapGenerator" parent="." unique_id=123823278 node_paths=PackedStringArray("player") instance=ExtResource("2_707cn")]
 road_scene = ExtResource("3_mq1bj")
+player = NodePath("../Player")
 
 [node name="ParcelDispenser" parent="." unique_id=1217799342 instance=ExtResource("12_fufx5")]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1764914612]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 54, 100, 54)
-projection = 1
-current = true
-size = 140.0
+[node name="Player" parent="." unique_id=680077538 instance=ExtResource("6_bv2ho")]
