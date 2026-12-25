@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dct8ltdx2smid"]
+
+[ext_resource type="Script" uid="uid://d3cue1qomjf11" path="res://Scripts/house_plot.gd" id="1_olw22"]
+[ext_resource type="PackedScene" uid="uid://i3i3i4rhinwm" path="res://Scenes/delivery_zone.tscn" id="2_xsupl"]
+
+[node name="HousePlot" type="Node3D" unique_id=88685264]
+script = ExtResource("1_olw22")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1566473898]
+
+[node name="Ground" type="CSGBox3D" parent="Visuals" unique_id=1984957577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -8)
+use_collision = true
+size = Vector3(12, 0.2, 16)
+
+[node name="House" type="CSGBox3D" parent="Visuals" unique_id=1781387135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
+use_collision = true
+size = Vector3(8, 4, 8)
+
+[node name="DeliveryZone" parent="Visuals" unique_id=3514395 instance=ExtResource("2_xsupl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+
+[node name="HouseNumber" type="Label3D" parent="Visuals" unique_id=1153091358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5.9)
+text = "HIIIIII"

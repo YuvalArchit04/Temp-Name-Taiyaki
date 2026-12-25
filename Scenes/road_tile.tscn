@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dry52i0q6welh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2m8ty"]
+albedo_color = Color(0.30077532, 0.30077532, 0.30077532, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18rac"]
+material = SubResource("StandardMaterial3D_2m8ty")
+size = Vector3(12, 0.2, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pwqrp"]
+size = Vector3(12, 0.2, 12)
+
+[node name="RoadTile" type="StaticBody3D" unique_id=240417284]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=185176457]
+mesh = SubResource("BoxMesh_18rac")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1019046202]
+shape = SubResource("BoxShape3D_pwqrp")

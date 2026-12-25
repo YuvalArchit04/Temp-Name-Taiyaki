@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bkt55t57dsnml"]
+
+[ext_resource type="PackedScene" uid="uid://ct1kdjpg1fjvu" path="res://Scenes/map_generator.tscn" id="2_707cn"]
+[ext_resource type="PackedScene" uid="uid://dry52i0q6welh" path="res://Scenes/road_tile.tscn" id="3_mq1bj"]
+[ext_resource type="PackedScene" uid="uid://ovpxh75ahs2u" path="res://Scenes/hud.tscn" id="11_cbvpn"]
+[ext_resource type="PackedScene" uid="uid://b1k28q0j8kwdi" path="res://Scenes/parcel_dispenser.tscn" id="12_fufx5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
+sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
+sky_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+ground_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+
+[sub_resource type="Sky" id="Sky_a202f"]
+sky_material = SubResource("ProceduralSkyMaterial_4xowi")
+
+[sub_resource type="Environment" id="Environment_noarx"]
+background_mode = 2
+sky = SubResource("Sky_a202f")
+glow_enabled = true
+
+[node name="Main" type="Node3D" unique_id=1246725471]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=884022445]
+environment = SubResource("Environment_noarx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1391730641]
+transform = Transform3D(-0.6845471, -0.53745204, 0.49248406, 0, 0.6755902, 0.7372773, -0.7289686, 0.5047011, -0.46247333, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Hud" parent="." unique_id=2122076355 instance=ExtResource("11_cbvpn")]
+
+[node name="MapGenerator" parent="." unique_id=123823278 instance=ExtResource("2_707cn")]
+road_scene = ExtResource("3_mq1bj")
+
+[node name="ParcelDispenser" parent="." unique_id=1217799342 instance=ExtResource("12_fufx5")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1764914612]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 54, 100, 54)
+projection = 1
+current = true
+size = 140.0

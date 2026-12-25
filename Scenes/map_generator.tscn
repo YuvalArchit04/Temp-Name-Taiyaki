@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ct1kdjpg1fjvu"]
+
+[ext_resource type="Script" uid="uid://efn17k5jnxku" path="res://Scripts/map_generator.gd" id="1_803pc"]
+
+[node name="MapGenerator" type="Node3D" unique_id=123823278]
+script = ExtResource("1_803pc")
+
+[node name="Roads" type="Node3D" parent="." unique_id=136276186]
+
+[node name="Plots" type="Node3D" parent="." unique_id=807806515]
