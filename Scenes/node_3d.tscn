@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b6jrhdw236k58" path="res://Scenes/parcel.tscn" id="9_worak"]
 [ext_resource type="PackedScene" uid="uid://i3i3i4rhinwm" path="res://Scenes/delivery_zone.tscn" id="10_rvjhm"]
 [ext_resource type="PackedScene" uid="uid://ovpxh75ahs2u" path="res://Scenes/hud.tscn" id="11_cb6ip"]
+[ext_resource type="PackedScene" uid="uid://b1k28q0j8kwdi" path="res://Scenes/parcel_dispenser.tscn" id="12_vudi7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
 sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
@@ -103,6 +104,7 @@ size = Vector3(50, 1, 27)
 
 [node name="Player" parent="." unique_id=680077538 instance=ExtResource("6_aeo3b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85432243, 18.802103)
+visible = false
 
 [node name="WaterArea" type="Area3D" parent="." unique_id=1700175129]
 script = ExtResource("7_vudi7")
@@ -136,3 +138,6 @@ collision_layer = 5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.57434595, 24)
 
 [node name="Hud" parent="." unique_id=2122076355 instance=ExtResource("11_cb6ip")]
+
+[node name="ParcelDispenser" parent="." unique_id=1217799342 instance=ExtResource("12_vudi7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.903612, -0.52434623, 13.09404)

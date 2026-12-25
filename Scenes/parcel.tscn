@@ -4,7 +4,8 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_18rac"]
 
-[node name="Parcel" type="RigidBody3D" unique_id=1528915623]
+[node name="Parcel" type="RigidBody3D" unique_id=1528915623 groups=["Parcel"]]
+collision_layer = 5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=254515080 groups=["Parcel"]]
 layers = 7

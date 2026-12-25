@@ -41,6 +41,7 @@ import/blender/enabled=false
 Collectible="Can be Collected"
 Parcel="Can be Picked Up"
 Delivery_Area="Area where the parcel has to be delivered to :D"
+ParcelButton="Button on Van that Spawns Parcels"
 
 [input]
 

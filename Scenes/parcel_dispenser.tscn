@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b1k28q0j8kwdi"]
+
+[ext_resource type="Script" uid="uid://545lkyrwqrj2" path="res://Scripts/parcel_dispenser.gd" id="1_c1wi1"]
+[ext_resource type="PackedScene" uid="uid://b6jrhdw236k58" path="res://Scenes/parcel.tscn" id="2_t1grn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1wi1"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pwqrp"]
+size = Vector3(0.075, 0.1, 0.175)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m8ty"]
+size = Vector3(0.075, 0.1, 0.175)
+
+[node name="ParcelDispenser" type="Node3D" unique_id=1217799342]
+script = ExtResource("1_c1wi1")
+parcel_scene = ExtResource("2_t1grn")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1210428528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38194644, 0.9101911, 0)
+
+[node name="SpawnButton" type="StaticBody3D" parent="." unique_id=1306038809 groups=["ParcelButton"]]
+collision_layer = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnButton" unique_id=2086611375]
+material_override = SubResource("StandardMaterial3D_c1wi1")
+mesh = SubResource("BoxMesh_pwqrp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnButton" unique_id=741033953]
+shape = SubResource("BoxShape3D_2m8ty")

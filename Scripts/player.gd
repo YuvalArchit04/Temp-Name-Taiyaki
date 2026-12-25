@@ -68,6 +68,9 @@ func _handle_interaction():
 			parcel_carried = colliding_object
 			carrying_parcel = true
 			parcel_carried.add_collision_exception_with(self)
+		elif colliding_object.is_in_group("ParcelButton"):
+			var parent_colliding_object = colliding_object.get_parent()
+			parent_colliding_object.spawn_parcel()
 
 		print(duck_count)
 	if Input.is_action_just_pressed("left_click") and parcel_carried != null:
