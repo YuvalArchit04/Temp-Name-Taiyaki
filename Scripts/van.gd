@@ -22,13 +22,23 @@ extends VehicleBody3D
 @onready var exit_check: ShapeCast3D = $ExitPoint/ExitCheck
 @onready var backdoor_left: MeshInstance3D = $Van/backdoors_left 
 @onready var backdoor_right: MeshInstance3D = $Van/backdoors_right
-
+@onready var left_closed_angle: float = backdoor_left.rotation_degrees.y
+@onready var right_closed_angle: float = backdoor_right.rotation_degrees.y
 
 var is_driving: bool = false
+var leftdoors_open: bool = false
+var rightdoors_open: bool = false
+
 var camera_idle_time: float = 0.0
 var camera_yaw_offset: float = 0.0
 var smoothed_heading: float = 0.0
+var door_speed: float = 5.0
+var opening_angle: float = 90.0
+
+
 var spawn_location: Vector3
+
+
 
 func enter_vehicle() -> void:
 	is_driving = true
@@ -50,6 +60,22 @@ func _input(event: InputEvent) -> void:
 		pitch_pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
 		pitch_pivot.rotation.x = clamp(pitch_pivot.rotation.x, deg_to_rad(-45), deg_to_rad(5))
 
+func toggle_rightdoor():
+	rightdoors_open = not rightdoors_open
+
+func toggle_leftdoor():
+	leftdoors_open = not leftdoors_open
+
+func handle_doors(delta):
+	if leftdoors_open:
+		backdoor_left.rotation_degrees.y = lerpf(backdoor_left.rotation_degrees.y, left_closed_angle - opening_angle, clampf(door_speed * delta, 0.0, 1.0))
+	else:
+		backdoor_left.rotation_degrees.y = lerpf(backdoor_left.rotation_degrees.y, left_closed_angle, clampf(door_speed * delta, 0.0, 1.0))
+	if rightdoors_open:
+		backdoor_right.rotation_degrees.y = lerpf(backdoor_right.rotation_degrees.y, right_closed_angle + opening_angle, clampf(door_speed * delta, 0.0, 1.0))
+	else:
+		backdoor_right.rotation_degrees.y = lerpf(backdoor_right.rotation_degrees.y, right_closed_angle, clampf(door_speed * delta, 0.0, 1.0))
+
 func update_camera(delta):
 	var target_angle = rotation.y + PI
 
@@ -64,6 +90,7 @@ func update_camera(delta):
 func _physics_process(delta: float) -> void:
 
 	update_camera(delta)
+	handle_doors(delta)
 
 	if global_position.y < -20:
 		global_position = spawn_location

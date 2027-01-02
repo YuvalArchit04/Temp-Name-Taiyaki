@@ -80,7 +80,10 @@ func _handle_interaction():
 		elif colliding_object.is_in_group("ParcelButton"):
 			var parent_colliding_object = colliding_object.get_parent()
 			parent_colliding_object.spawn_parcel()
-		print(duck_count)
+		elif colliding_object.is_in_group("Left_BackDoor"):
+			van.toggle_leftdoor()
+		elif colliding_object.is_in_group("Right_BackDoor"):
+			van.toggle_rightdoor()
 
 	if Input.is_action_just_pressed("enter_exit"):
 		var colliding_object = interaction_ray.get_collider()
